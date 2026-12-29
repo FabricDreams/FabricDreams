@@ -1,0 +1,23 @@
+name: Build Allogram iOS preview
+on:
+  push:
+    branches: [allogram-ios-preview-20261229]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iPhone IPA
+        run: bash scripts/build-unsigned-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Allogram-unsigned-ipa
+          path: |
+            dist/Allogram.ipa
+            dist/Allogram.ipa.sha256
+          if-no-files-found: error
+          retention-days: 1
